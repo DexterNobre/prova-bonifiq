@@ -5,6 +5,8 @@ VisualStudioVersion = 17.5.33516.290
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ProvaPub", "ProvaPub.csproj", "{BF0C6C17-A860-47B0-BF84-1FBB2E26742A}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ProvaPub.Tests", "ProvaPub.Tests\ProvaPub.Tests.csproj", "{C1BFB5E3-6D85-4CC1-A618-8DD576347209}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -27,6 +29,18 @@ Global
 		{BF0C6C17-A860-47B0-BF84-1FBB2E26742A}.Release|x64.Build.0 = Release|Any CPU
 		{BF0C6C17-A860-47B0-BF84-1FBB2E26742A}.Release|x86.ActiveCfg = Release|Any CPU
 		{BF0C6C17-A860-47B0-BF84-1FBB2E26742A}.Release|x86.Build.0 = Release|Any CPU
+		{C1BFB5E3-6D85-4CC1-A618-8DD576347209}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C1BFB5E3-6D85-4CC1-A618-8DD576347209}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C1BFB5E3-6D85-4CC1-A618-8DD576347209}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{C1BFB5E3-6D85-4CC1-A618-8DD576347209}.Debug|x64.Build.0 = Debug|Any CPU
+		{C1BFB5E3-6D85-4CC1-A618-8DD576347209}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{C1BFB5E3-6D85-4CC1-A618-8DD576347209}.Debug|x86.Build.0 = Debug|Any CPU
+		{C1BFB5E3-6D85-4CC1-A618-8DD576347209}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C1BFB5E3-6D85-4CC1-A618-8DD576347209}.Release|Any CPU.Build.0 = Release|Any CPU
+		{C1BFB5E3-6D85-4CC1-A618-8DD576347209}.Release|x64.ActiveCfg = Release|Any CPU
+		{C1BFB5E3-6D85-4CC1-A618-8DD576347209}.Release|x64.Build.0 = Release|Any CPU
+		{C1BFB5E3-6D85-4CC1-A618-8DD576347209}.Release|x86.ActiveCfg = Release|Any CPU
+		{C1BFB5E3-6D85-4CC1-A618-8DD576347209}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

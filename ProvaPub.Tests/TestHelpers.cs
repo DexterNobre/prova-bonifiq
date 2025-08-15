@@ -1,18 +1,25 @@
 ﻿using System;
-using Microsoft.EntityFrameworkCore;    
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using Microsoft.EntityFrameworkCore;
 using ProvaPub.Repository;
 
-namespace ProvaPub.Tests;
-public static class TestHelpers
+namespace ProvaPub.Tests
 {
-    public static TestDbContext CreateContext(string? name = null)
+    public static class TestHelpers
     {
-        var options = new DbContextOptionsBuilder<TestDbContext>()
-            .UseInMemoryDatabase(name ?? Guid.NewGuid().ToString())
-            .EnableSensitiveDataLogging().Options;
+        public static TestDbContext CreateContext(string? name = null)
+        {
+            var options = new DbContextOptionsBuilder<TestDbContext>()
+                .UseInMemoryDatabase(name ?? Guid.NewGuid().ToString())
+                .EnableSensitiveDataLogging()
+                .Options;
 
-        var ctx = new TestDbContext(options);
-        ctx.Database.EnsureCreated();
-        return ctx;
+            var ctx = new TestDbContext(options);
+            ctx.Database.EnsureCreated();
+            return ctx;
+        }
     }
 }

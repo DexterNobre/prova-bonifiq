@@ -44,26 +44,22 @@ namespace ProvaPub.Services
             if (customerId <= 0) throw new ArgumentOutOfRangeException(nameof(customerId));
             if (purchaseValue <= 0) throw new ArgumentOutOfRangeException(nameof(purchaseValue));
 
-            var exists = await _ctx.Customers.AsNoTracking().AnyAsync(c => c.Id == customerId);
-            if (!exists) throw new InvalidOperationException($"Customer Id {customerId} does not exists");
+            var customer = await _ctx.Customers.FindAsync(customerId);
+            if (customer == null) throw new InvalidOperationException($"Customer Id {customerId} does not exists");
+
+            var baseDate = _clock.UtcNow.AddMonths(-1);
+            var ordersInThisMonth = await _ctx.Orders.CountAsync(s => s.CustomerId == customerId && s.OrderDate >= baseDate);
+            if (ordersInThisMonth > 0) return false;
+
+            var haveBoughtBefore = await _ctx.Orders.AnyAsync(o => o.CustomerId == customerId);
+            if (!haveBoughtBefore && purchaseValue > 100) return false;
 
             var now = _clock.UtcNow;
-
-            var baseDate = now.AddMonths(-1);
-            var boughtThisMonth = await _ctx.Orders
-                .AsNoTracking()
-                .AnyAsync(o => o.CustomerId == customerId && o.OrderDate >= baseDate);
-            if (boughtThisMonth) return false;
-
-            var hasAnyPastOrder = await _ctx.Orders
-                .AsNoTracking()
-                .AnyAsync(o => o.CustomerId == customerId);
-            if (!hasAnyPastOrder && purchaseValue > 100) return false;
-
             if (now.Hour < 8 || now.Hour > 18 || now.DayOfWeek is DayOfWeek.Saturday or DayOfWeek.Sunday)
                 return false;
 
             return true;
         }
+
     }
 }
