@@ -1,35 +1,41 @@
 ﻿using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
-using ProvaPub.Models;
-using ProvaPub.Repository;
 using ProvaPub.Services;
 
 namespace ProvaPub.Controllers
 {
-
-    /// <summary>
-    /// Esse teste simula um pagamento de uma compra.
-    /// O método PayOrder aceita diversas formas de pagamento. Dentro desse método é feita uma estrutura de diversos "if" para cada um deles.
-    /// Sabemos, no entanto, que esse formato não é adequado, em especial para futuras inclusões de formas de pagamento.
-    /// Como você reestruturaria o método PayOrder para que ele ficasse mais aderente com as boas práticas de arquitetura de sistemas?
-    /// 
-    /// Outra parte importante é em relação à data (OrderDate) do objeto Order. Ela deve ser salva no banco como UTC mas deve retornar para o cliente no fuso horário do Brasil. 
-    /// Demonstre como você faria isso.
-    /// </summary>
     [ApiController]
-	[Route("[controller]")]
-	public class Parte3Controller :  ControllerBase
-	{
-		[HttpGet("orders")]
-		public async Task<Order> PlaceOrder(string paymentMethod, decimal paymentValue, int customerId)
-		{
-            var contextOptions = new DbContextOptionsBuilder<TestDbContext>()
-    .UseSqlServer(@"Server=(localdb)\mssqllocaldb;Database=Teste;Trusted_Connection=True;")
-    .Options;
+    [Route("[controller]")]
+    public class Parte3Controller : ControllerBase
+    {
+        private readonly OrderService _orderService;
 
-            using var context = new TestDbContext(contextOptions);
+        public Parte3Controller(OrderService orderService)
+        {
+            _orderService = orderService;
+        }
 
-            return await new OrderService(context).PayOrder(paymentMethod, paymentValue, customerId);
-		}
-	}
+        [HttpGet("orders")]
+        public async Task<IActionResult> PlaceOrder([FromQuery] string paymentMethod, [FromQuery] decimal paymentValue, [FromQuery] int customerId)
+        {
+            var order = await _orderService.PayOrder(paymentMethod, paymentValue, customerId);
+
+            var brTz = TryGetBrazilTimeZone();
+            var orderDateBr = TimeZoneInfo.ConvertTimeFromUtc(order.OrderDate, brTz);
+
+            return Ok(new
+            {
+                order.Id,
+                order.CustomerId,
+                order.Value,
+                OrderDateUtc = order.OrderDate,
+                OrderDateBr = orderDateBr
+            });
+        }
+
+        private static TimeZoneInfo TryGetBrazilTimeZone()
+        {
+            try { return TimeZoneInfo.FindSystemTimeZoneById("America/Sao_Paulo"); }
+            catch { return TimeZoneInfo.FindSystemTimeZoneById("E. South America Standard Time"); }
+        }
+    }
 }

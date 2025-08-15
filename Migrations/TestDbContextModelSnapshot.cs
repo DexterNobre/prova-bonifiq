@@ -42,102 +42,102 @@ namespace ProvaPub.Migrations
                         new
                         {
                             Id = 1,
-                            Name = "Melanie Ullrich"
+                            Name = "Jeremy Simonis"
                         },
                         new
                         {
                             Id = 2,
-                            Name = "Travis Dare"
+                            Name = "Genevieve Thiel"
                         },
                         new
                         {
                             Id = 3,
-                            Name = "Joan Conn"
+                            Name = "Dolores Altenwerth"
                         },
                         new
                         {
                             Id = 4,
-                            Name = "Tony Cormier"
+                            Name = "Randal Runte"
                         },
                         new
                         {
                             Id = 5,
-                            Name = "Domingo Zboncak"
+                            Name = "Francisco Thompson"
                         },
                         new
                         {
                             Id = 6,
-                            Name = "Willie Windler"
+                            Name = "Samuel O'Hara"
                         },
                         new
                         {
                             Id = 7,
-                            Name = "Ed Sipes"
+                            Name = "Leo Lakin"
                         },
                         new
                         {
                             Id = 8,
-                            Name = "Derek Nolan"
+                            Name = "Colin Glover"
                         },
                         new
                         {
                             Id = 9,
-                            Name = "Harriet Hettinger"
+                            Name = "Betty Senger"
                         },
                         new
                         {
                             Id = 10,
-                            Name = "Brooke Grady"
+                            Name = "Johnnie Mraz"
                         },
                         new
                         {
                             Id = 11,
-                            Name = "Israel Heaney"
+                            Name = "Rachael Ankunding"
                         },
                         new
                         {
                             Id = 12,
-                            Name = "Henrietta Beier"
+                            Name = "Lee Keebler"
                         },
                         new
                         {
                             Id = 13,
-                            Name = "Wilbur Keeling"
+                            Name = "Benjamin Schumm"
                         },
                         new
                         {
                             Id = 14,
-                            Name = "Melinda Beatty"
+                            Name = "Dora Stracke"
                         },
                         new
                         {
                             Id = 15,
-                            Name = "Saul Goldner"
+                            Name = "Kelly Abshire"
                         },
                         new
                         {
                             Id = 16,
-                            Name = "Shannon Dare"
+                            Name = "Joshua Abernathy"
                         },
                         new
                         {
                             Id = 17,
-                            Name = "Elvira Fay"
+                            Name = "Jacquelyn McDermott"
                         },
                         new
                         {
                             Id = 18,
-                            Name = "Brittany Jakubowski"
+                            Name = "Shelley Shields"
                         },
                         new
                         {
                             Id = 19,
-                            Name = "Shannon Nitzsche"
+                            Name = "Tomas King"
                         },
                         new
                         {
                             Id = 20,
-                            Name = "Juanita Mills"
+                            Name = "Teresa Russel"
                         });
                 });
 
@@ -156,6 +156,7 @@ namespace ProvaPub.Migrations
                         .HasColumnType("datetime2");
 
                     b.Property<decimal>("Value")
+                        .HasPrecision(18, 2)
                         .HasColumnType("decimal(18,2)");
 
                     b.HasKey("Id");
@@ -185,102 +186,102 @@ namespace ProvaPub.Migrations
                         new
                         {
                             Id = 1,
-                            Name = "Handmade Frozen Chair"
+                            Name = "Handcrafted Steel Hat"
                         },
                         new
                         {
                             Id = 2,
-                            Name = "Fantastic Frozen Ball"
+                            Name = "Rustic Wooden Keyboard"
                         },
                         new
                         {
                             Id = 3,
-                            Name = "Incredible Fresh Mouse"
+                            Name = "Ergonomic Plastic Car"
                         },
                         new
                         {
                             Id = 4,
-                            Name = "Ergonomic Soft Shirt"
+                            Name = "Incredible Wooden Car"
                         },
                         new
                         {
                             Id = 5,
-                            Name = "Sleek Concrete Hat"
+                            Name = "Generic Fresh Bacon"
                         },
                         new
                         {
                             Id = 6,
-                            Name = "Refined Steel Soap"
+                            Name = "Intelligent Rubber Keyboard"
                         },
                         new
                         {
                             Id = 7,
-                            Name = "Handcrafted Cotton Hat"
+                            Name = "Generic Granite Tuna"
                         },
                         new
                         {
                             Id = 8,
-                            Name = "Small Fresh Towels"
+                            Name = "Awesome Concrete Pizza"
                         },
                         new
                         {
                             Id = 9,
-                            Name = "Tasty Frozen Cheese"
+                            Name = "Small Steel Shirt"
                         },
                         new
                         {
                             Id = 10,
-                            Name = "Tasty Steel Computer"
+                            Name = "Sleek Fresh Car"
                         },
                         new
                         {
                             Id = 11,
-                            Name = "Practical Soft Car"
+                            Name = "Intelligent Granite Pizza"
                         },
                         new
                         {
                             Id = 12,
-                            Name = "Fantastic Metal Bike"
+                            Name = "Handmade Soft Shirt"
                         },
                         new
                         {
                             Id = 13,
-                            Name = "Intelligent Steel Chips"
+                            Name = "Awesome Plastic Ball"
                         },
                         new
                         {
                             Id = 14,
-                            Name = "Sleek Plastic Cheese"
+                            Name = "Awesome Frozen Table"
                         },
                         new
                         {
                             Id = 15,
-                            Name = "Intelligent Metal Computer"
+                            Name = "Gorgeous Steel Shirt"
                         },
                         new
                         {
                             Id = 16,
-                            Name = "Small Soft Tuna"
+                            Name = "Refined Wooden Table"
                         },
                         new
                         {
                             Id = 17,
-                            Name = "Intelligent Granite Sausages"
+                            Name = "Sleek Rubber Fish"
                         },
                         new
                         {
                             Id = 18,
-                            Name = "Rustic Plastic Car"
+                            Name = "Unbranded Concrete Fish"
                         },
                         new
                         {
                             Id = 19,
-                            Name = "Fantastic Fresh Salad"
+                            Name = "Unbranded Soft Soap"
                         },
                         new
                         {
                             Id = 20,
-                            Name = "Unbranded Granite Bike"
+                            Name = "Licensed Granite Hat"
                         });
                 });
 
